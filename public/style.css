@@ -566,3 +566,151 @@ td:last-child {
         padding: 16px;
     }
 }
+
+
+/* ---------- Dashboard storage overview ---------- */
+
+.dash-panel {
+    margin-top: 18px;
+}
+
+.dash-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-top: 14px;
+}
+
+.dash-tile {
+    padding: 16px;
+    background: #f1f8e9;
+    border-radius: 10px;
+}
+
+.dash-icon {
+    font-size: 22px;
+}
+
+.dash-value {
+    margin: 10px 0 4px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #1b5e20;
+}
+
+.dash-label {
+    margin: 0;
+    font-size: 13px;
+    color: #607d8b;
+}
+
+.indicator-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 8px 0 10px;
+}
+
+.indicator-title {
+    color: #546e7a;
+}
+
+.indicator-percent {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1b5e20;
+}
+
+.indicator-track {
+    height: 12px;
+    background: #e0e7dd;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.indicator-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 6px;
+    transition: width 0.4s ease, background-color 0.3s;
+}
+
+.indicator-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #607d8b;
+}
+
+.indicator-available {
+    color: #2e7d32;
+}
+
+.level-normal {
+    background-color: #43a047;
+}
+
+.level-warning {
+    background-color: #f9a825;
+}
+
+.level-critical {
+    background-color: #e53935;
+}
+
+.alert-legend {
+    list-style: none;
+    margin: 10px 0 14px;
+    padding: 0;
+}
+
+.alert-legend li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+}
+
+.alert-legend li.current {
+    background: #f5f9f5;
+    border-color: #c5d9c1;
+    font-weight: 600;
+}
+
+.alert-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.alert-facilities {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+}
+
+.alert-facilities li {
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    border-left: 4px solid;
+}
+
+.alert-facilities li.level-warning {
+    color: #8d6e00;
+    border-color: #f9a825;
+    background: #fffbea;
+}
+
+.alert-facilities li.level-critical {
+    color: #c62828;
+    border-color: #e53935;
+    background: #fff5f5;
+}

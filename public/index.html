@@ -65,6 +65,72 @@
                 <p class="card-sub">From the latest prediction</p>
             </div>
         </div>
+        
+
+        <!-- Storehouse overview -->
+        <div class="panel dash-panel">
+            <h3>Storehouse Overview</h3>
+            <p class="note" id="dash-storage-location">Showing all locations.</p>
+
+            <div class="dash-tiles">
+                <div class="dash-tile">
+                    <span class="dash-icon">&#127981;</span>
+                    <p class="dash-value" id="dash-total-storehouses">--</p>
+                    <p class="dash-label">Total storehouses</p>
+                </div>
+
+                <div class="dash-tile">
+                    <span class="dash-icon">&#10052;&#65039;</span>
+                    <p class="dash-value" id="dash-cold-storages">--</p>
+                    <p class="dash-label">Cold storages</p>
+                </div>
+
+                <div class="dash-tile">
+                    <span class="dash-icon">&#128230;</span>
+                    <p class="dash-value" id="dash-total-capacity">--</p>
+                    <p class="dash-label">Total capacity (tonnes)</p>
+                </div>
+
+                <div class="dash-tile">
+                    <span class="dash-icon">&#127806;</span>
+                    <p class="dash-value" id="dash-occupied-stock">--</p>
+                    <p class="dash-label">Occupied stock (tonnes)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Storage indicator -->
+        <div class="panel dash-panel">
+            <h3>Storage Indicator</h3>
+
+            <div class="indicator-top">
+                <span class="indicator-title" id="dash-indicator-title">Overall occupancy</span>
+                <span class="indicator-percent" id="dash-indicator-percent">--</span>
+            </div>
+
+            <div class="indicator-track">
+                <div class="indicator-fill level-normal" id="dash-indicator-fill"></div>
+            </div>
+
+            <div class="indicator-bottom">
+                <span class="indicator-available" id="dash-available-text">Available: --</span>
+                <span id="dash-occupied-text">Occupied: --</span>
+            </div>
+        </div>
+
+        <!-- Storage alerts -->
+        <div class="panel dash-panel">
+            <h3>Storage Alerts</h3>
+
+            <ul class="alert-legend" id="dash-alert-legend">
+                <li data-level="critical"><span class="alert-dot level-critical"></span>Critical: 90% or more occupied</li>
+                <li data-level="warning"><span class="alert-dot level-warning"></span>Warning: 80&ndash;89% occupied</li>
+                <li data-level="normal"><span class="alert-dot level-normal"></span>Normal: Below 80%</li>
+            </ul>
+
+            <p class="note" id="dash-alert-message">Select a location to see storage alerts.</p>
+            <ul class="alert-facilities" id="dash-alert-facilities"></ul>
+        </div>
 
         <p class="note">
             Dashboard charts and trends will be added through Analytics.

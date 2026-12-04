@@ -420,6 +420,10 @@ tabButtons.forEach(button => {
             button.dataset.tab
         ).classList.add("active");
 
+        if (button.dataset.tab === "dashboard") {
+            loadDashboardStorage();
+        }
+
         if (button.dataset.tab === "history") {
             loadHistory();
         }
@@ -1337,6 +1341,8 @@ storageForm.addEventListener("submit", async function (event) {
 // -------------------------------------
 
 async function loadStorageFacilities() {
+    loadDashboardStorage();
+
     const tableBody =
         document.getElementById("storage-table-body");
 
@@ -1604,3 +1610,158 @@ initializeStorage();
 
 document.getElementById("refresh-analytics")
     .addEventListener("click", loadAnalytics);
+
+
+// =====================================
+// DASHBOARD STORAGE OVERVIEW
+// =====================================
+
+const ALERT_CRITICAL_PERCENT = 90;
+const ALERT_WARNING_PERCENT = 80;
+
+function getOccupancyLevel(percent) {
+    if (percent >= ALERT_CRITICAL_PERCENT) return "critical";
+    if (percent >= ALERT_WARNING_PERCENT) return "warning";
+    return "normal";
+}
+
+function roundOne(number) {
+    return Math.round(number * 10) / 10;
+}
+
+function setDashText(id, text) {
+    document.getElementById(id).textContent = text;
+}
+
+function renderDashboardStorage(facilities, locationText) {
+    let cold = 0;
+    let totalCapacity = 0;
+    let totalOccupied = 0;
+    const flagged = [];
+
+    facilities.forEach(facility => {
+        const capacity = Number(facility.total_capacity_tonnes) || 0;
+        const occupied = Number(facility.occupied_tonnes) || 0;
+
+        totalCapacity += capacity;
+        totalOccupied += occupied;
+
+        if (facility.facility_type === "cold_storage") {
+            cold += 1;
+        }
+
+        if (capacity > 0) {
+            const percent = (occupied / capacity) * 100;
+            const level = getOccupancyLevel(percent);
+
+            if (level !== "normal") {
+                flagged.push({
+                    name: facility.facility_name,
+                    percent: percent,
+                    level: level
+                });
+            }
+        }
+    });
+
+    setDashText("dash-storage-location", locationText);
+
+    // Overview tiles
+    setDashText("dash-total-storehouses", facilities.length);
+    setDashText("dash-cold-storages", cold);
+    setDashText("dash-total-capacity", formatNumber(totalCapacity));
+    setDashText("dash-occupied-stock", formatNumber(totalOccupied));
+
+    // Indicator bar
+    const percent = totalCapacity > 0
+        ? (totalOccupied / totalCapacity) * 100
+        : 0;
+
+    const level = getOccupancyLevel(percent);
+    const shown = roundOne(percent);
+    const barWidth = Math.min(Math.max(percent, 0), 100);
+
+    const fill = document.getElementById("dash-indicator-fill");
+    fill.style.width = barWidth + "%";
+    fill.className = "indicator-fill level-" + level;
+
+    setDashText("dash-indicator-percent", shown + "%");
+    setDashText(
+        "dash-available-text",
+        "Available: " + roundOne(Math.max(100 - percent, 0)) + "%"
+    );
+    setDashText("dash-occupied-text", "Occupied: " + shown + "%");
+
+    // Alerts
+    document.querySelectorAll("#dash-alert-legend li").forEach(item => {
+        item.classList.toggle(
+            "current",
+            facilities.length > 0 && item.dataset.level === level
+        );
+    });
+
+    const list = document.getElementById("dash-alert-facilities");
+    list.innerHTML = "";
+
+    if (facilities.length === 0) {
+        setDashText(
+            "dash-alert-message",
+            "No storage facilities registered for this location yet."
+        );
+        return;
+    }
+
+    if (flagged.length === 0) {
+        setDashText(
+            "dash-alert-message",
+            "All facilities are below " + ALERT_WARNING_PERCENT + "% occupancy."
+        );
+        return;
+    }
+
+    setDashText(
+        "dash-alert-message",
+        flagged.length + " facility/facilities need attention:"
+    );
+
+    flagged
+        .sort((a, b) => b.percent - a.percent)
+        .forEach(item => {
+            const li = document.createElement("li");
+            li.className = "level-" + item.level;
+            li.textContent =
+                item.name + " - " + roundOne(item.percent) + "% occupied (" +
+                (item.level === "critical" ? "Critical" : "Warning") + ")";
+            list.appendChild(li);
+        });
+}
+
+async function loadDashboardStorage() {
+    const mandalSelect = document.getElementById("location-mandal");
+    const mandalId = mandalSelect.value;
+
+    const locationText = mandalId
+        ? "Showing " + mandalSelect.selectedOptions[0].text + " mandal."
+        : "Showing all locations.";
+
+    try {
+        const query = mandalId
+            ? "?mandal_id=" + encodeURIComponent(mandalId)
+            : "";
+
+        const facilities = await fetchJSON("/api/storage" + query);
+
+        renderDashboardStorage(facilities, locationText);
+
+    } catch (error) {
+        console.error("Dashboard storage error:", error);
+
+        renderDashboardStorage([], locationText);
+        setDashText(
+            "dash-alert-message",
+            "Could not load storage data: " + error.message
+        );
+    }
+}
+
+loadDashboardStorage();
