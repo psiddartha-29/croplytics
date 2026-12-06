@@ -678,11 +678,11 @@ async function loadHistory() {
         message.textContent =
             `Total records: ${predictions.length}`;
 
-        predictions.forEach(prediction => {
+        predictions.forEach(prediction, index => {
             const row = document.createElement("tr");
 
             const values = [
-                prediction.prediction_id,
+                predictions.length - index,,
                 prediction.crop_name,
                 prediction.state_name,
                 prediction.prediction_type,
